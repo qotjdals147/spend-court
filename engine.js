@@ -20,7 +20,7 @@
   var FREQ = [
     { id: 'daily',   label: '거의 매일',        uses: 300, need: 14,  regret: -10 },
     { id: 'weekly',  label: '주 1~2번',         uses: 75,  need: 6,   regret: 0 },
-    { id: 'monthly', label: '한 달 1~2번',      uses: 18,  need: -8,  regret: 8 },
+    { id: 'monthly', label: '월 1~2번',         uses: 18,  need: -8,  regret: 8 },
     { id: 'rare',    label: '방치할 듯',        uses: 4,   need: -18, regret: 16 }
   ];
 
