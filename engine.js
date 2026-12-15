@@ -170,7 +170,8 @@
     var notes = [];
     if (freq.id === 'daily') notes.push('사용 빈도가 높아 1회당 ' + won(costPerUse) + '원으로 계산됩니다(연 300회 기준).');
     else if (freq.id === 'rare') notes.push('몇 번 쓰고 방치하는 물건은 1회당 ' + won(costPerUse) + '원이 됩니다.');
-    else notes.push('1회 사용당 ' + won(costPerUse) + '원 — 커피 ' + (costPerUse / COFFEE).toFixed(1) + '잔 값입니다.');
+    else notes.push('1회 사용당 ' + won(costPerUse) + '원 — ' +
+      (costPerUse < COFFEE ? '커피 한 잔보다 쌉니다.' : '커피 ' + (costPerUse / COFFEE).toFixed(1) + '잔 값입니다.'));
     if (income > 0) notes.push('가격은 월 수입의 ' + pct + '% · 내 시급 기준 ' + conv.hoursText + '치입니다.');
     if (alt.id === 'have') notes.push('이미 갖고 있다면 필요도는 낮게, 후회 확률은 높게 봅니다.');
     else if (alt.id === 'none') notes.push('대체할 물건이 없다는 점을 필요도에 반영했습니다.');
