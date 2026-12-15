@@ -213,7 +213,8 @@ def main():
         }
         """)
         check("긴 이름 카드 생성", card_long["len"] > 40000, card_long["len"])
-        check("긴 이름 카드 프레임 안", card_long["bottom"] <= 1300, card_long)
+        check("긴 이름 카드 프레임 안", card_long["bottom"] <= 1300,
+              {"bottom": card_long["bottom"], "scale": round(card_long["scale"], 3)})
         import base64 as _b64
         (OUT / "spend-court-card-longname-2026-12-15.png").write_bytes(_b64.b64decode(card_long["png"]))
 
@@ -231,7 +232,8 @@ def main():
                   png: d.split(',')[1]};
         }
         """)
-        check("최악 조건 카드 프레임 안", worst["bottom"] <= 1300, worst)
+        check("최악 조건 카드 프레임 안", worst["bottom"] <= 1300,
+              {"bottom": worst["bottom"], "scale": round(worst["scale"], 3)})
         (OUT / "spend-court-card-worst-2026-12-15.png").write_bytes(_b64.b64decode(worst["png"]))
 
         # 9) 데스크톱 렌더
