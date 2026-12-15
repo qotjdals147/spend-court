@@ -75,6 +75,16 @@ def main():
         page.screenshot(path=str(OUT / "spend-court-local-form-top-2026-12-15.png"))
         page.screenshot(path=str(OUT / "spend-court-local-form-2026-12-15.png"), full_page=True)
 
+        # 광고 스크립트가 없는 환경(차단·오프라인)에서는 빈 광고 박스를 감춘다
+        page.wait_for_timeout(6600)
+        ads_report = page.evaluate("""() => Array.from(document.querySelectorAll('.ad')).map(ad => ({
+            hidden: ad.classList.contains('unfilled'),
+            status: (ad.querySelector('ins') || {}).getAttribute ? ad.querySelector('ins').getAttribute('data-ad-status') : null,
+            h: Math.round((ad.querySelector('ins') || ad).getBoundingClientRect().height)
+        }))""")
+        blank = [a for a in ads_report if not a["hidden"] and a["h"] < 8]
+        check("빈 광고 박스 없음", len(blank) == 0, ads_report)
+
         # 2) 시나리오 A — 보류 (충동성 구매)
         fill(page, "무선 이어폰", "189000", "3200000",
              ["want"], "weekly", "alternative")

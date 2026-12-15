@@ -19,7 +19,7 @@
 | `privacy/`, `terms/` | 개인정보처리방침·이용약관 |
 | `ads.txt`, `robots.txt`, `sitemap.xml`, `og.png` | 애드센스·SEO 세트 |
 | `tools/test_engine.js` | 엔진 단위 검증 37항목(node) |
-| `tools/verify_local.py` | 로컬 서버 + Playwright 390×844 동작·UI 검증 33항목 |
+| `tools/verify_local.py` | 로컬 서버 + Playwright 390×844 동작·UI 검증 34항목 |
 | `tools/make_og.py` | `og.png` 생성 |
 
 ## 심의 로직
@@ -46,10 +46,11 @@ node tools/test_engine.js       # 37 통과 / 0 실패
 
 # 로컬 서버 + Playwright(390×844, DPR 2) — Chromium에 libnspr 등이 없으면 LD_LIBRARY_PATH 필요
 export LD_LIBRARY_PATH=/workspace/.libs/root/usr/lib/x86_64-linux-gnu:/workspace/.libs/root/lib/x86_64-linux-gnu
-python3 tools/verify_local.py 8899   # 33 통과 / 0 실패
+python3 tools/verify_local.py 8899   # 34 통과 / 0 실패
+python3 tools/verify_local.py 8900 /workspace/tmp/spend-deploy  # 배포 zip 압축 해제본으로도 동일 검증
 ```
 
-`verify_local.py`가 확인하는 것: 판결 화면 전환, 4축 렌더, 한줄평, 환산 4칸, 판결 텍스트 겹침 0,
+`verify_local.py`가 확인하는 것: 판결 화면 전환, 4축 렌더, 한줄평, 환산 4칸, 판결 텍스트 겹침 0, 빈 광고 박스 0,
 가로 오버플로 0(390·1280), Canvas 1080×1350 카드 생성과 프레임 내부 수용(긴 이름·최악 조건 포함),
 이미지 다운로드, 새로고침 후 초안·기록 복원, 기록 탭 → 판결 복원, 3개 판결(보류·승인·기각) 재현,
 정적 파일(`/ads.txt`, `/robots.txt`, `/sitemap.xml`, `/privacy/`, `/terms/`, `/engine.js`, `/og.png`) 200, JS 오류 0.

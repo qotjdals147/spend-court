@@ -153,6 +153,12 @@
     var mm = ('0' + d.getMinutes()).slice(-2);
     return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + hh + ':' + mm;
   }
+  function shortTime(ts) {
+    var d = new Date(ts);
+    var hh = ('0' + d.getHours()).slice(-2);
+    var mm = ('0' + d.getMinutes()).slice(-2);
+    return (d.getMonth() + 1) + '.' + d.getDate() + ' ' + hh + ':' + mm;
+  }
 
   function render(r) {
     var box = $('verdictBox');
@@ -169,7 +175,7 @@
     var base = r.ts || Date.now();
     if (r.verdict === 'hold') {
       var next = new Date(base + 24 * 3600 * 1000);
-      $('verdictTime').textContent = '보류 결정 ' + timeText(base) + ' · 다시 볼 시각 ' + timeText(next.getTime());
+      $('verdictTime').textContent = '보류 결정 ' + shortTime(base) + ' · 다시 볼 시각 ' + shortTime(next.getTime());
     } else {
       $('verdictTime').textContent = '심의 시각 ' + timeText(base);
     }
@@ -609,14 +615,18 @@
   }
 
   /* ---------- 광고 빈칸 접기 ---------- */
-  function collapseAds() {
+  function collapseAds(final) {
+    var noScript = typeof window.adsbygoogle === 'undefined';
     var ads = document.querySelectorAll('.ad');
     Array.prototype.forEach.call(ads, function (ad) {
       var ins = ad.querySelector('ins.adsbygoogle');
-      if (!ins) return;
+      if (!ins) { ad.classList.add('unfilled'); return; }
       var status = ins.getAttribute('data-ad-status');
       var h = ins.getBoundingClientRect().height;
-      if (status === 'unfilled' || (status === 'filled' && h < 8)) ad.classList.add('unfilled');
+      if (status === 'filled' && h >= 8) { ad.classList.remove('unfilled'); return; }
+      if (status === 'unfilled') { ad.classList.add('unfilled'); return; }
+      // 상태가 끝내 없으면 스크립트가 막혔거나 응답이 없는 것 — 빈 박스를 남기지 않는다
+      if (!status && (final || noScript)) ad.classList.add('unfilled');
     });
   }
 
@@ -651,7 +661,7 @@
     renderHistory();
 
     setTimeout(collapseAds, 2500);
-    setTimeout(collapseAds, 6000);
+    setTimeout(function () { collapseAds(true); }, 6000);
     var mo = new MutationObserver(collapseAds);
     Array.prototype.forEach.call(document.querySelectorAll('ins.adsbygoogle'), function (ins) {
       mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status', 'style'] });
