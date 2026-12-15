@@ -4,7 +4,7 @@
 
 - 주소(예정): https://spend-court.pages.dev
 - 호스팅: Cloudflare Pages (앱팩 공용 계정 `c65ecfe8b05ecf42274bc883750e1a9c`, 프로젝트명 `spend-court`)
-- 애드센스: `ca-pub-1889583966867923` (스크립트 + 슬롯 3개 + `ads.txt`)
+- 애드센스: `ca-pub-1889583966867923` (스크립트 + 슬롯 2개 + `ads.txt`)
 - 저장: `localStorage`의 `ap_spendcourt_draft_v1`(초안), `ap_spendcourt_history_v1`(심의 기록, 최근 30건)
 - 회원가입·결제·서버 없음. 모든 계산과 이미지 생성은 브라우저 안에서만 이루어집니다.
 
@@ -12,7 +12,7 @@
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 화면(심의 접수 → 판결), SEO 메타, JSON-LD(WebApplication·Breadcrumb·FAQ), 광고 슬롯 3개 |
+| `index.html` | 화면(심의 접수 → 판결), SEO 메타, JSON-LD(WebApplication·Breadcrumb·FAQ), 광고 슬롯 2개 |
 | `styles.css` | 모바일 우선(390px 기준) 고대비 카드 UI. 외부 웹폰트 없이 시스템 폰트 |
 | `engine.js` | 심의 엔진(순수 JS, DOM 없음). `window.SpendCourtEngine` / `module.exports` |
 | `app.js` | 화면 동작, localStorage, Canvas 판결문 카드(PNG), Web Share/복사, 광고 빈칸 접기 |
